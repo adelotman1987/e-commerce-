@@ -224,7 +224,13 @@ export type FullProduct = {
   images: SelectProductImage[];
 };
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export async function getProduct(productId: string): Promise<FullProduct | null> {
+  if (!UUID_REGEX.test(productId)) {
+    return null;
+  }
+
   const rows = await db
     .select({
       productId: products.id,
